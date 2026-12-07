@@ -81,7 +81,14 @@ ProxyPass / {{ item.backend_url }}
      Options {% for option in directory.options %}{{ option }}{% if not loop.last %} {% endif %}{% endfor %}
 
      AllowOverride {{ directory.allow_override }}
+{% if directory.ips is defined %}
+     Require all denied
+{% for ip_address in directory.ips %}
+     Require ip {{ ip_address }}
+{% endfor %}
+{% else %}
      Require {{ directory.require }}
+{% endif %}
    </Directory>
 {% endfor %}
 {% endif %}

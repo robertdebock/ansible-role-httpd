@@ -4,7 +4,6 @@
   become: true
   gather_facts: false
 
-
   tasks:
     - name: Check if ports are open
       ansible.builtin.wait_for:
@@ -12,3 +11,22 @@
         timeout: 2
       loop:
         - "8080"
+
+    - name: Find the vhost with ips
+      ansible.builtin.find:
+        paths: /etc
+        patterns: ips_vhost.conf
+        recurse: true
+      register: httpd_verify_vhost
+
+    - name: Read the vhost with ips
+      ansible.builtin.slurp:
+        src: "{{ httpd_verify_vhost.files[0].path }}"
+      register: httpd_verify_conf
+
+    - name: Test if the ips are required
+      ansible.builtin.assert:
+        that:
+          - "'Require ip 8.8.8.8' in httpd_verify_conf.content | b64decode"
+          - "'Require ip 9.9.9.9' in httpd_verify_conf.content | b64decode"
+        quiet: true

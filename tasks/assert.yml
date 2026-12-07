@@ -243,3 +243,18 @@
       - default_vhost_conf is defined
       - default_vhost_conf is string
     quiet: true
+
+- name: assert | Test directories in httpd_vhosts
+  ansible.builtin.assert:
+    that:
+      - item.1.path is defined
+      - item.1.require is defined or item.1.ips is defined
+      - item.1.require is not defined or item.1.ips is not defined
+      - item.1.ips is not defined or item.1.ips is not string
+    fail_msg: "Each directory needs either `require` or a list of `ips`, not both."
+    quiet: true
+  loop: "{{ httpd_vhosts | selectattr('directories', 'defined') | subelements('directories') }}"
+  loop_control:
+    label: "{{ item.0.name }} {{ item.1.path }}"
+  when:
+    - httpd_vhosts is defined

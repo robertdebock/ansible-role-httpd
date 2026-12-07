@@ -36,6 +36,17 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
           port: 8080
           redirect_to_https: true
           ssl_port: 8443
+        - name: ips_vhost
+          servername: ips.example.com
+          port: 8080
+          directories:
+            - path: /var/www/html
+              options:
+                - FollowSymLinks
+              allow_override: None
+              ips:
+                - 8.8.8.8
+                - 9.9.9.9
       # httpd_vhosts:
       #   - name: my_vhost_docroot
       #     servername: www1.example.com
