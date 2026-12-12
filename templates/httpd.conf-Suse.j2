@@ -99,6 +99,9 @@
 # The directives in this section affect the overall operation of Apache,
 # such as the number of concurrent requests.
 
+# The name that the server uses to identify itself.
+ServerName {{ httpd_servername }}
+
 # run under this user/group id
 Include /etc/apache2/uid.conf
 

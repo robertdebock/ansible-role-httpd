@@ -30,3 +30,23 @@
           - "'Require ip 8.8.8.8' in httpd_verify_conf.content | b64decode"
           - "'Require ip 9.9.9.9' in httpd_verify_conf.content | b64decode"
         quiet: true
+
+    - name: Find the main httpd configuration
+      ansible.builtin.find:
+        paths: /etc
+        patterns:
+          - httpd.conf
+          - apache2.conf
+        recurse: true
+      register: httpd_verify_main
+
+    - name: Read the main httpd configuration
+      ansible.builtin.slurp:
+        src: "{{ httpd_verify_main.files[0].path }}"
+      register: httpd_verify_main_conf
+
+    - name: Test if the global ServerName is set
+      ansible.builtin.assert:
+        that:
+          - "httpd_verify_main_conf.content | b64decode is search('(?m)^ServerName \\S+')"
+        quiet: true

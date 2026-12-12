@@ -144,6 +144,9 @@ ErrorLog ${APACHE_LOG_DIR}/error.log
 #
 LogLevel warn
 
+# ServerName gives the name that the server uses to identify itself.
+ServerName {{ httpd_servername }}
+
 # Include module configuration:
 IncludeOptional mods-enabled/*.load
 IncludeOptional mods-enabled/*.conf
