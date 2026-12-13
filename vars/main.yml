@@ -14,7 +14,8 @@ _httpd_packages:
     - apache2
     - w3m
   Suse:
-    - httpd
+    - apache2
+    - apache2-utils
     - lynx
     - w3m
 
